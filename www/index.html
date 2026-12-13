@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GoodShine — Budget Store Under ₹500</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F0;--surface:#FFFFFF;--ink:#13231B;--muted:#5A6B62;--line:#DCE3DA;
+  --brand:#0B4F3A;--on-brand:#FFFFFF;--sun:#FFC21A;--on-sun:#261C00;
+  --deal:#C2410C;--ok:#15803D;--hero:#0B4F3A;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "DM Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,.logo,.tier b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 14px}
+[hidden]{display:none!important}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;max-width:1200px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.3rem;margin-right:auto}
+.sun{width:24px;height:24px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,194,26,.28)}
+.search{order:3;flex:1 1 100%;display:flex;align-items:center;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.search:focus-within{border-color:var(--brand)}
+.search input{flex:1;border:0;background:transparent;padding:9px 12px;outline:0;min-width:0}
+.navbtn{background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700;font-size:.85rem}
+.navbtn:hover{background:var(--bg)}
+.cartbtn{display:flex;align-items:center;gap:6px;background:var(--brand);color:var(--on-brand);border:0;border-radius:10px;padding:9px 12px;font-weight:700;font-size:.9rem}
+.cartbtn span{background:var(--sun);color:var(--on-sun);border-radius:99px;padding:1px 7px;font-size:.78rem}
+@media(min-width:760px){.search{order:0;flex:1 1 auto;max-width:480px;margin:0 auto}.logo{margin-right:0}}
+
+.hero{background:var(--hero);color:#fff;padding:20px 0 18px}
+.hero h1{margin:0;font-size:clamp(1.7rem,4.5vw,2.75rem);line-height:1.06;font-weight:800}
+.hero p{margin:8px 0 14px;color:#D4E9DF;max-width:52ch}
+.tiers{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.tier{flex:1 0 96px;background:var(--sun);color:var(--on-sun);border:3px solid transparent;border-radius:12px;padding:9px 12px;text-align:left}
+.tier small{display:block;font-size:.76rem;opacity:.85}
+.tier b{font-size:1.75rem;line-height:1.05}
+.tier[aria-pressed="true"]{border-color:#fff}
+.tier.all{background:transparent;color:#fff;border:2px dashed #82B8A0}
+.tier.all[aria-pressed="true"]{border:3px solid #fff}
+
+.filters{display:flex;gap:8px;align-items:center;padding:14px 0 6px}
+.pills{display:flex;gap:8px;overflow-x:auto;flex:1;padding-bottom:2px}
+.pill{white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.88rem}
+.pill[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand);font-weight:700}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.88rem;margin:6px 0 12px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:36px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.thumb{position:relative;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:rgba(11,79,58,.08);cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .fb{font-size:3rem}
+.off{position:absolute;left:6px;top:6px;background:var(--deal);color:#fff;font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 6px}
+.wbtn{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.95rem;display:grid;place-items:center}
+.wbtn.on{color:var(--deal);border-color:var(--deal)}
+.card h3{margin:2px 2px 0;font-size:.94rem;font-weight:600;line-height:1.25;min-height:2.4em;cursor:pointer}
+.vrow{display:flex;gap:4px;flex-wrap:wrap}
+.vbtn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 7px;font-size:.75rem;font-weight:600}
+.vbtn[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.rt{display:flex;gap:6px;align-items:center;font-size:.8rem;flex-wrap:wrap}
+.rt b{background:var(--ok);color:#fff;border-radius:6px;padding:1px 6px;font-size:.74rem}
+.rt small{color:var(--muted)}
+.pr{display:flex;gap:8px;align-items:baseline}
+.pr strong{font-size:1.12rem}
+.pr s{color:var(--muted);font-size:.84rem}
+.add{margin-top:auto;border:2px solid var(--brand);background:transparent;color:var(--brand);border-radius:8px;padding:7px;font-weight:700}
+.add:hover{background:var(--brand);color:var(--on-brand)}
+.step{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:var(--brand);color:var(--on-brand);font-weight:700}
+.step button{background:transparent;border:0;color:inherit;width:36px;height:32px;font-size:1.15rem}
+.btn{width:100%;border:0;border-radius:10px;background:var(--brand);color:var(--on-brand);padding:11px 14px;font-weight:700}
+.btn.sec{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.empty{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--muted)}
+
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:50;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.2rem}
+.x{background:transparent;border:0;font-size:1.5rem;line-height:1}
+#dbody{flex:1;overflow-y:auto;padding:8px 16px}
+.crow{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.crow .thumb{width:56px;height:56px;aspect-ratio:auto;cursor:default}
+.crow h3{margin:0;font-size:.92rem;font-weight:600}
+.crow small.vtag{color:var(--muted);font-size:.78rem}
+.crow .step{width:102px;margin-top:6px}
+.crow .step button{height:28px;width:30px}
+.rm{background:transparent;border:0;color:var(--muted);font-size:.82rem;text-decoration:underline}
+.cpn-box{display:flex;gap:6px;margin:8px 0 4px}
+.cpn-box input{flex:1;border:2px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--bg);text-transform:uppercase;min-width:0}
+.sum{border-top:1px solid var(--line);padding:12px 16px 14px}
+.sum .line{display:flex;justify-content:space-between;margin-bottom:4px;font-size:.92rem}
+.tot{font-weight:700;font-size:1.1rem}
+.save{color:var(--ok);font-weight:700}
+.hint{background:rgba(255,194,26,.22);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:.86rem}
+.okbox{text-align:center;padding:32px 10px}
+.tick{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;font-size:1.8rem;display:grid;place-items:center;margin:0 auto 10px}
+
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:14px}
+.mcard{position:relative;background:var(--surface);border-radius:16px;padding:18px 16px;width:min(520px,100%);max-height:90vh;overflow-y:auto}
+.mcard h2{margin:0 0 6px;padding-right:28px}
+.mcard h3{margin:14px 0 6px}
+.mx{position:absolute;right:12px;top:10px}
+.phero{height:175px;border-radius:12px;background:rgba(11,79,58,.08);display:grid;place-items:center;margin:10px 0;overflow:hidden}
+.phero img{width:100%;height:100%;object-fit:cover;display:block}
+.pinrow{display:flex;gap:8px;margin:10px 0 4px}
+.pinrow input{flex:1;border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);min-width:0}
+.paygroup{display:grid;gap:6px;margin:10px 0}
+.payitem{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:.9rem}
+.field{display:grid;gap:4px;font-weight:600;font-size:.88rem;margin:10px 0}
+.field input,.field textarea,.field select{border:2px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);font-weight:400}
+.err{color:var(--deal);font-weight:600;font-size:.86rem;min-height:1.1em;margin:4px 0}
+.ord{border-top:1px solid var(--line);padding:10px 0;font-size:.88rem}
+.tag{display:inline-block;background:rgba(21,128,61,.14);color:var(--ok);font-weight:700;font-size:.76rem;border-radius:6px;padding:2px 7px}
+.tag.warn{background:rgba(194,65,12,.14);color:var(--deal)}
+.addr-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 9px;font-size:.8rem;margin:4px 4px 4px 0}
+
+.sellbox{padding:16px 0 36px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;max-width:540px;display:grid;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.emojis{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.emojis button{width:40px;height:40px;font-size:1.35rem;border-radius:8px;border:2px solid var(--line);background:var(--bg)}
+.emojis button[aria-pressed="true"]{border-color:var(--brand);background:rgba(255,194,26,.28)}
+footer{border-top:1px solid var(--line);padding:20px 14px;text-align:center;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo"><i class="sun"></i>GoodShine</div>
+    <label class="search">
+      <input id="q" type="search" placeholder="Search under ₹500 — cables, t-shirts, bottles..." aria-label="Search products">
+    </label>
+    <button class="navbtn" id="toggleSell" type="button">Sell</button>
+    <button class="navbtn" id="openSaved" type="button">Saved (<span id="savedCount">0</span>)</button>
+    <button class="navbtn" id="openAuth" type="button">Login</button>
+    <button class="cartbtn" id="openCart" type="button">Cart <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <h1>Smart budget shopping. Everything under ₹500.</h1>
+    <p>Real photos, variants, coupons (<b>SHINE20</b> / <b>SAVE50</b>), saved addresses, aur order tracking ke saath.</p>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</section>
+
+<main class="wrap" id="shopView">
+  <div class="filters">
+    <div class="pills" id="pills"></div>
+    <select id="sort" aria-label="Sort products">
+      <option value="pop">Popular</option>
+      <option value="lo">Price: Low to High</option>
+      <option value="hi">Price: High to Low</option>
+      <option value="off">Best Discount</option>
+    </select>
+  </div>
+  <div class="meta">
+    <span id="countText"></span>
+    <span id="pinStatus">Check delivery pincode on any item</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="wrap sellbox" id="sellView" hidden>
+  <h1>Sell on GoodShine</h1>
+  <p style="color:var(--muted)">Apna budget product (₹1–₹499) list karein — store mein turant dikhega.</p>
+  <div class="panel">
+    <label class="field">Shop Name<input id="sShop" maxlength="30" placeholder="Sharma General Store"></label>
+    <label class="field">Product Name<input id="sName" maxlength="60" placeholder="Cotton Kurti, Size M"></label>
+    <div class="two">
+      <label class="field">Selling Price (₹)<input id="sPrice" type="number" min="1" max="499" placeholder="199"></label>
+      <label class="field">MRP (₹)<input id="sMrp" type="number" min="1" max="9999" placeholder="599"></label>
+    </div>
+    <label class="field">Category<select id="sCat"></select></label>
+    <div>
+      <strong style="font-size:.88rem">Fallback Icon</strong>
+      <div class="emojis" id="sIcons"></div>
+    </div>
+    <button type="button" class="btn" id="sSubmit">List Product</button>
+    <div class="err" id="sErr"></div>
+  </div>
+  <h2 style="margin-top:22px">Your Listed Products</h2>
+  <div id="sMine" style="max-width:540px"></div>
+</section>
+
+<footer>Free delivery above ₹199 • Use SHINE20 or SAVE50 • COD, UPI &amp; Card • 7-day easy return</footer>
+
+<div class="shade" id="shade" hidden></div>
+<aside id="drawer" hidden aria-label="Shopping cart">
+  <div class="dh">
+    <h2>Your Cart</h2>
+    <button class="x" id="closeCart" type="button" aria-label="Close cart">×</button>
+  </div>
+  <div id="dbody"></div>
+  <div class="sum" id="sum" hidden></div>
+</aside>
+
+<div class="modal" id="modal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true">
+    <button class="x mx" id="closeModal" type="button" aria-label="Close">×</button>
+    <div id="mbody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  const CATS = {
+    acc: "Accessories",
+    fas: "Fashion",
+    home: "Home",
+    bea: "Beauty",
+    gad: "Gadgets",
+    kid: "Kids & School"
+  };
+
+  const ICONS = ["👕","👟","🎒","📱","🔌","🎧","🍶","🧴","💡","🧸","📓","🕶️","🧢","☕","🪴","🛠️"];
+
+  const COUPONS = {
+    SHINE20: { min: 199, type: "pct", val: 20, cap: 80, label: "20% off (up to ₹80) above ₹199" },
+    SAVE50: { min: 299, type: "flat", val: 50, cap: 50, label: "Flat ₹50 off above ₹299" }
+  };
+
+  const BASE_ITEMS = [
+    {
+      id: "1", name: "Fast Charging Cable", cat: "acc", price: 79, mrp: 299, rating: 4.2, count: 8420,
+      fb: "🔌", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=75",
+      variants: ["1m Cable", "2m Cable"],
+      desc: "Durable braided cable with fast charging and stable data transfer."
+    },
+    {
+      id: "2", name: "Shockproof Back Cover", cat: "acc", price: 99, mrp: 499, rating: 4.3, count: 5310,
+      fb: "📱", img: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=75",
+      variants: ["Matte Black", "Clear Grip"],
+      desc: "Raised camera protection with comfortable everyday grip."
+    },
+    {
+      id: "3", name: "Wired Earphones + Mic", cat: "acc", price: 129, mrp: 699, rating: 4.1, count: 9870,
+      fb: "🎧", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=75",
+      variants: ["Standard", "Bass Edition"],
+      desc: "Clear sound with inline mic for calls, classes, and music."
+    },
+    {
+      id: "4", name: "Cotton Crew T-Shirt", cat: "fas", price: 199, mrp: 799, rating: 4.2, count: 15320,
+      fb: "👕", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=75",
+      variants: ["S", "M", "L", "XL"],
+      desc: "Soft breathable cotton t-shirt for daily comfort."
+    },
+    {
+      id: "5", name: "Everyday Canvas Cap", cat: "fas", price: 99, mrp: 399, rating: 4.0, count: 2210,
+      fb: "🧢", img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=75",
+      variants: ["Free Size", "Pack of 2"],
+      desc: "Adjustable strap cap for sun protection and casual wear."
+    },
+    {
+      id: "6", name: "Crossbody Sling Bag", cat: "fas", price: 249, mrp: 999, rating: 4.3, count: 4400,
+      fb: "👜", img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=75",
+      variants: ["Tan", "Charcoal"],
+      desc: "Lightweight everyday sling bag with secure zip pockets."
+    },
+    {
+      id: "7", name: "Steel Water Bottle 750ml", cat: "home", price: 179, mrp: 599, rating: 4.4, count: 10230,
+      fb: "🍶", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=75",
+      variants: ["750ml", "1000ml"],
+      desc: "Leak-proof stainless steel bottle for home, gym, or travel."
+    },
+    {
+      id: "8", name: "Ceramic Coffee Mug", cat: "home", price: 79, mrp: 299, rating: 4.4, count: 5500,
+      fb: "☕", img: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=75",
+      variants: ["Single Mug", "Set of 2"],
+      desc: "Microwave-safe ceramic mug for tea, coffee, or gifting."
+    },
+    {
+      id: "9", name: "Non-Stick Fry Pan", cat: "home", price: 299, mrp: 999, rating: 4.2, count: 6120,
+      fb: "🍳", img: "https://images.unsplash.com/photo-1584990347449-a624ffb82a20?auto=format&fit=crop&w=600&q=75",
+      variants: ["22cm", "26cm"],
+      desc: "Even heat base with easy-clean non-stick coating."
+    },
+    {
+      id: "10", name: "Daily Herbal Face Wash", cat: "bea", price: 89, mrp: 249, rating: 4.1, count: 8840,
+      fb: "🧴", img: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=75",
+      variants: ["100ml", "200ml"],
+      desc: "Gentle daily cleanser to remove dust and excess oil."
+    },
+    {
+      id: "11", name: "Mini Bluetooth Speaker", cat: "gad", price: 399, mrp: 1499, rating: 4.2, count: 11870,
+      fb: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=75",
+      variants: ["Black", "Blue"],
+      desc: "Portable wireless speaker with clear everyday sound."
+    },
+    {
+      id: "12", name: "School Backpack", cat: "kid", price: 299, mrp: 999, rating: 4.2, count: 5810,
+      fb: "🎒", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=75",
+      variants: ["20L", "28L"],
+      desc: "Spacious compartments with padded shoulder straps for school."
+    }
+  ];
+
+  const store = {
+    get(k, fb) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }
+      catch (_) { return fb; }
+    },
+    set(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    }
+  };
+
+  let state = {
+    view: "shop",
+    q: "",
+    cat: "all",
+    max: 0,
+    sort: "pop",
+    pay: "COD",
+    placed: null,
+    pickedIcon: ICONS[0],
+    pickedVar: {},
+    coupon: store.get("gs_final_coupon", ""),
+    couponMsg: "",
+    cart: store.get("gs_final_cart", {}),
+    saved: store.get("gs_final_saved", {}),
+    pin: store.get("gs_final_pin", ""),
+    users: store.get("gs_final_users", {}),
+    phone: store.get("gs_final_phone", ""),
+    custom: store.get("gs_final_custom", []),
+    otp: null,
+    tempPhone: ""
+  };
+
+  function allItems() {
+    return BASE_ITEMS.concat(Array.isArray(state.custom) ? state.custom : []);
+  }
+
+  function findItem(id) {
+    return allItems().find((x) => x.id === id) || null;
+  }
+
+  function getVar(id) {
+    const it = findItem(id);
+    const vars = (it && it.variants && it.variants.length) ? it.variants : ["Standard"];
+    return state.pickedVar[id] && vars.includes(state.pickedVar[id]) ? state.pickedVar[id] : vars[0];
+  }
+
+  function cartKey(id, v) {
+    return id + "::" + v;
+  }
+
+  function parseCartKey(k) {
+    const i = k.indexOf("::");
+    return i === -1 ? { id: k, v: getVar(k) } : { id: k.slice(0, i), v: k.slice(i + 2) };
+  }
+
+  function persist() {
+    store.set("gs_final_cart", state.cart);
+    store.set("gs_final_saved", state.saved);
+    store.set("gs_final_pin", state.pin);
+    store.set("gs_final_users", state.users);
+    store.set("gs_final_phone", state.phone);
+    store.set("gs_final_custom", state.custom);
+    store.set("g
